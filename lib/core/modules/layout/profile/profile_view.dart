@@ -102,7 +102,7 @@ class _ProfileViewState extends State<ProfileView> with TickerProviderStateMixin
                       Column(
                         children: [
                           Text(
-                            "0", // History Count
+                            "0",
                             style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w600),
                           ),
                           const SizedBox(height: 4),
@@ -124,8 +124,9 @@ class _ProfileViewState extends State<ProfileView> with TickerProviderStateMixin
                    AppButtonWidget(
                     title: "Edit Profile",
                     padding: 45,
-                    onTap: (){
-                      navigatorKey.currentState?.pushNamed(AppRoutesName.editProfile);
+                    onTap: () async {
+                      await navigatorKey.currentState?.pushNamed(AppRoutesName.editProfile);
+                      setState(() { });
                     }),
 
                   AppButtonWidget(
@@ -202,6 +203,8 @@ class _ProfileViewState extends State<ProfileView> with TickerProviderStateMixin
                         itemCount: movies.length,
                         itemBuilder: (context, index) {
                           final movie = movies[index];
+
+
                           return GestureDetector(
                             onTap: () {
                               navigatorKey.currentState?.pushNamed(

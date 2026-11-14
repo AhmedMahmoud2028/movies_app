@@ -44,10 +44,8 @@ class MovieDetailsModel {
       url: json["url"] ?? '',
       title: json["title"] ?? '',
       year: json["year"]?.toString() ?? '',
-      // استخدام as num للتعامل السليم مع int أو double تحسباً للأخطاء
       rating: (json["rating"] as num?)?.toDouble() ?? 0.0,
       runTime: (json["runtime"] as num?)?.toInt() ?? 0,
-      // تحويل مصفوفة JSON النصية إلى List<String> بأمان
       genres: json["genres"] != null
           ? List<String>.from(json["genres"].map((e) => e.toString()))
           : [],

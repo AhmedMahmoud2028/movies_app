@@ -1,55 +1,81 @@
-import 'package:bloc/bloc.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movies_app/core/models/movie_model.dart';
-import 'package:movies_app/core/network/http_requests_service.dart';
-import 'package:movies_app/core/service/wishlist_service.dart';
-import '../../../models/movie_details_model.dart';
+import '../../../network/http_requests_service.dart';
 import 'movie_details_states.dart';
 
 class MovieDetailsCubit extends Cubit<MovieDetailsStates> {
-  MovieDetailsCubit() : super(MovieDetailsLoading());
+  MovieDetailsCubit() : super(MovieDetailsInitial());
 
-  Future<void> getMovieDetails(MovieModel selectedMovie) async {
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  final FirebaseAuth _auth = FirebaseAuth.instance;
+
+  Future<void> getMovieDetails(MovieModel movie) async {
     emit(MovieDetailsLoading());
     try {
-      final movieId = int.tryParse(selectedMovie.id) ?? 0;
+      final movieId = movie.id is int ? movie.id as int : int.parse(movie.id.toString());
+       final movieDetails = await HttpRequestsService.getMovieDetails(movieId);
+       final similarMovies = await HttpRequestsService.getMovieSuggestions(movieId);
 
-      final results = await Future.wait([
-        HttpRequestsService.getMovieDetails(movieId),
-        HttpRequestsService.getMovieSuggestions(movieId),
-      ]);
+      bool isFav = false;
+      final userId = _auth.currentUser?.uid;
 
-      final movieDetails = results[0] as MovieDetailsModel?;
-      final similarMovies = results[1] as List<MovieModel>? ?? [];
+      if (userId != null) {
+        final docSnapshot = await _firestore
+            .collection('users')
+            .doc(userId)
+            .collection('wishlist')
+            .doc(movie.id.toString())
+            .get();
 
-      if (movieDetails == null) {
-        emit(MovieDetailsError("Sorry, there are no details available for this movie."));
-        return;
+        isFav = docSnapshot.exists;
       }
 
-      emit(MovieDetailsSuccess(
-        movieDetails: movieDetails,
-        similarMovies: similarMovies,
-        isFavorite: selectedMovie.isFavorite,
-      ));
+      emit(
+        MovieDetailsSuccess(
+          movieDetails: movieDetails,
+          similarMovies: similarMovies,
+          isFavorite: isFav,
+        ),
+      );
     } catch (e) {
-      emit(MovieDetailsError(e.toString()));
+      emit(MovieDetailsError("$e")); /// very Important
     }
   }
 
-  Future<void> toggleWishlist(MovieModel selectedMovie) async {
-    if (state is MovieDetailsSuccess) {
-      final currentState = state as MovieDetailsSuccess;
+  Future<void> toggleWishlist(MovieModel movie) async {
+    final currentState = state;
+    if (currentState is MovieDetailsSuccess) {
       final newFavoriteStatus = !currentState.isFavorite;
+      final userId = _auth.currentUser?.uid;
 
-      emit(currentState.copyWith(isFavorite: newFavoriteStatus));
-      selectedMovie.isFavorite = newFavoriteStatus;
+      if (userId != null) {
+        try {
+          final docRef = _firestore
+              .collection('users')
+              .doc(userId)
+              .collection('wishlist')
+              .doc(movie.id.toString());
 
-      await WishlistService.toggleWishlist({
-        'id': selectedMovie.id,
-        'title': selectedMovie.title,
-        'rating': selectedMovie.rating,
-        'medium_cover_image': selectedMovie.mediumCoverImage,
-      });
+          if (newFavoriteStatus) {
+            await docRef.set({
+              'id': movie.id,
+              'title': movie.title,
+              'medium_cover_image': movie.mediumCoverImage, /// important
+              'rating': movie.rating,
+              'year': movie.year,
+              'addedAt': FieldValue.serverTimestamp(),
+            });
+          } else {
+            await docRef.delete();
+          }
+
+          emit(currentState.copyWith(isFavorite: newFavoriteStatus));
+        } catch (e) {
+        //
+        }
+      }
     }
   }
 }

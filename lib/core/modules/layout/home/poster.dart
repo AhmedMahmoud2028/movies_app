@@ -17,14 +17,12 @@ class Poster extends StatelessWidget {
       borderRadius: BorderRadius.circular(20),
       child: Stack(
         children: [
-          // صورة البوستر
           Positioned.fill(
             child: Image(
               image: NetworkImage(imageUrl),
               fit: BoxFit.cover,
             ),
           ),
-          // (Rating Badge)
           Positioned(
             top: 12,
             left: 12,

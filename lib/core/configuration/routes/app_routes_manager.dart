@@ -6,7 +6,7 @@ import 'package:movies_app/core/modules/authentication/login_view.dart';
 import 'package:movies_app/core/modules/authentication/register_view.dart';
 import 'package:movies_app/core/modules/layout/movie_details/movie_details_cubit.dart';
 import 'package:movies_app/core/modules/layout/movie_details/movie_details_view.dart';
-import 'package:movies_app/core/modules/layout/profile/edit_profile_view.dart';
+import 'package:movies_app/core/modules/layout/edit_profile/edit_profile_view.dart';
 import 'package:movies_app/core/modules/on_boarding/fifth_screen.dart';
 import 'package:movies_app/core/modules/on_boarding/first_screen.dart';
 import 'package:movies_app/core/modules/on_boarding/fourth_screen.dart';

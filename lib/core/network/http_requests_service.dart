@@ -126,6 +126,45 @@ class HttpRequestsService {
       rethrow;
     }
   }
+  /// ---------------------------------------- ///
+
+  static Future<List<MovieModel>> getSearchMovie (String query) async {
+    /// we need tool to fetch or bring data from network
+    /// download package "http"
+    /// add the Internet permission to AndroidManifest.xml file.
+    try {
+      final Map<String, dynamic> queryParameters = {
+        "query_term": query
+      };
+      /// Domain = authority
+      /// endpoint = unencodedPath
+      final response = await http.get(
+          Uri.https(AppConstants.baseURL, EndPoints.listMovies, queryParameters));
+
+      if (response.statusCode == 200) {
+        final decodedData = jsonDecode(response.body);
+
+        final rawMovies = decodedData["data"]?["movies"] ?? decodedData["movies"];
+
+        if (rawMovies == null || rawMovies is! List) {
+          return [];
+        }
+
+        List<MovieModel> movies = [];
+
+        for (var source in rawMovies) {
+          if (source != null) {
+            movies.add(MovieModel.fromJson(source));
+          }
+        }
+        return movies;
+      } else {
+        return [];
+      }
+    } catch (e){
+      rethrow;
+    }
+  }
 
 
 }

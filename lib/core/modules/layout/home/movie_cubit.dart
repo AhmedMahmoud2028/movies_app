@@ -1,6 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:movies_app/core/network/http_requests_service.dart';
-import 'package:movies_app/core/modules/layout/home/movie_cubit/movie_states.dart';
+import 'movie_states.dart';
 
 class MovieCubit extends Cubit<MovieStates> {
   MovieCubit() : super(LoadingGetAllMovie());

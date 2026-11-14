@@ -11,27 +11,42 @@ import 'package:movies_app/core/modules/widgets/cast_card.dart';
 import 'package:movies_app/core/modules/widgets/screenshot_card.dart';
 import 'package:movies_app/main.dart';
 import '../../../configuration/gen/assets.gen.dart';
+import '../../widgets/custom_error_screen.dart';
 import 'movie_details_cubit.dart';
 import 'movie_details_states.dart';
 
-class MovieDetailsView extends StatefulWidget {
+class MovieDetailsView extends StatelessWidget {
   const MovieDetailsView({super.key});
 
   @override
-  State<MovieDetailsView> createState() => _MovieDetailsViewState();
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) => MovieDetailsCubit(),
+      child: const MovieDetailsBodyView(),
+    );
+  }
 }
 
-class _MovieDetailsViewState extends State<MovieDetailsView> {
+class MovieDetailsBodyView extends StatefulWidget {
+  const MovieDetailsBodyView({super.key});
+
+  @override
+  State<MovieDetailsBodyView> createState() => _MovieDetailsBodyViewState();
+}
+
+class _MovieDetailsBodyViewState extends State<MovieDetailsBodyView> {
   MovieModel? selectedMovie;
+  bool _isInitialized = false;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (selectedMovie == null) {
+    if (!_isInitialized) {
       selectedMovie = ModalRoute.of(context)?.settings.arguments as MovieModel?;
       if (selectedMovie != null) {
         context.read<MovieDetailsCubit>().getMovieDetails(selectedMovie!);
       }
+      _isInitialized = true;
     }
   }
 
@@ -49,17 +64,26 @@ class _MovieDetailsViewState extends State<MovieDetailsView> {
             }
 
             if (state is MovieDetailsError) {
-              return Center(
-                child: Text(
-                  state.errorMessage,
-                  style: const TextStyle(color: Colors.white, fontSize: 16),
-                ),
+              return CustomErrorScreen(
+                errorMessage: state.errorMessage,
+                onBackButtonPressed: () {
+                  Navigator.pop(context);
+                },
               );
             }
 
             if (state is MovieDetailsSuccess) {
               final movie = state.movieDetails;
               final similarMovies = state.similarMovies;
+
+              if (movie == null) {
+                return const Center(
+                  child: Text(
+                    "No movie details available.",
+                    style: TextStyle(color: Colors.white, fontSize: 16),
+                  ),
+                );
+              }
 
               return SingleChildScrollView(
                 child: Container(
@@ -106,17 +130,20 @@ class _MovieDetailsViewState extends State<MovieDetailsView> {
                                     : AppColors.textMain,
                                 size: 32,
                               ),
-                            )
+                            ),
                           ],
                         ),
 
                         Padding(
                           padding: const EdgeInsets.symmetric(vertical: 175.0),
-                          child: Assets.icons.playIcon.svg(width: 100, height: 100),
+                          child: Assets.icons.playIcon.svg(
+                            width: 100,
+                            height: 100,
+                          ),
                         ),
 
                         Text(
-                          movie.title,
+                          movie.title ,
                           style: theme.textTheme.titleLarge
                               ?.copyWith(fontWeight: FontWeight.w700),
                           textAlign: TextAlign.center,
@@ -125,7 +152,7 @@ class _MovieDetailsViewState extends State<MovieDetailsView> {
                         Padding(
                           padding: const EdgeInsets.symmetric(vertical: 8.0),
                           child: Text(
-                            movie.year,
+                            movie.year.toString() ,
                             style: theme.textTheme.titleLarge
                                 ?.copyWith(color: Colors.grey),
                             textAlign: TextAlign.center,
@@ -146,15 +173,15 @@ class _MovieDetailsViewState extends State<MovieDetailsView> {
                           children: [
                             AppBadges(
                               icon: Assets.icons.favoriteIcon.svg(),
-                              number: movie.likeCount,
+                              number: movie.likeCount ,
                             ),
                             AppBadges(
                               icon: Assets.icons.runTimeIcon.svg(),
-                              number: movie.runTime,
+                              number: movie.runTime ,
                             ),
                             AppBadges(
                               icon: Assets.icons.ratingIcon.svg(),
-                              number: movie.rating,
+                              number: movie.rating ,
                             ),
                           ],
                         ),
@@ -168,11 +195,15 @@ class _MovieDetailsViewState extends State<MovieDetailsView> {
                           ),
                         ),
                         Column(
-                          spacing: 12,
                           children: [
-                            ScreenshotCard(screenShot: movie.mediumScreenshotImage1),
-                            ScreenshotCard(screenShot: movie.mediumScreenshotImage2),
-                            ScreenshotCard(screenShot: movie.mediumScreenshotImage3),
+                            ScreenshotCard(
+                                screenShot: movie.mediumScreenshotImage1),
+                            const SizedBox(height: 12),
+                            ScreenshotCard(
+                                screenShot: movie.mediumScreenshotImage2),
+                            const SizedBox(height: 12),
+                            ScreenshotCard(
+                                screenShot: movie.mediumScreenshotImage3),
                           ],
                         ),
 
@@ -217,7 +248,9 @@ class _MovieDetailsViewState extends State<MovieDetailsView> {
                                 ),
                               );
                             },
-                            itemCount: similarMovies.length > 4 ? 4 : similarMovies.length,
+                            itemCount: similarMovies.length > 4
+                                ? 4
+                                : similarMovies.length,
                           ),
                         ],
 
@@ -230,7 +263,7 @@ class _MovieDetailsViewState extends State<MovieDetailsView> {
                           ),
                         ),
                         Text(
-                          movie.descriptionFull,
+                          movie.descriptionFull ,
                           textAlign: TextAlign.start,
                           style: theme.textTheme.bodyLarge?.copyWith(
                             color: AppColors.textMain,
@@ -251,10 +284,11 @@ class _MovieDetailsViewState extends State<MovieDetailsView> {
                             physics: const NeverScrollableScrollPhysics(),
                             shrinkWrap: true,
                             itemBuilder: (context, index) {
+                              final castMember = movie.cast[index];
                               return CastCard(
-                                image: movie.cast[index].imageUrl,
-                                name: movie.cast[index].name,
-                                character: movie.cast[index].character,
+                                image: castMember.imageUrl ,
+                                name: castMember.name ,
+                                character: castMember.character ,
                               );
                             },
                             separatorBuilder: (context, index) =>
@@ -301,6 +335,7 @@ class _MovieDetailsViewState extends State<MovieDetailsView> {
                             itemCount: movie.genres.length,
                           ),
                         ],
+                        const SizedBox(height: 24),
                       ],
                     ),
                   ),

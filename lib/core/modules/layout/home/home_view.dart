@@ -6,8 +6,9 @@ import '../../../configuration/gen/assets.gen.dart';
 import '../../../configuration/routes/app_routes_name.dart';
 import '../../data/genres_data.dart';
 import '../../widgets/movie_genre_section.dart';
-import 'movie_cubit/movie_cubit.dart';
-import 'movie_cubit/movie_states.dart';
+import 'movie_cubit.dart';
+import 'movie_states.dart';
+
 
 class HomeView extends StatefulWidget {
   const HomeView({super.key});

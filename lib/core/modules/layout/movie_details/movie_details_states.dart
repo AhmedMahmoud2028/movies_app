@@ -1,12 +1,14 @@
 import 'package:movies_app/core/models/movie_details_model.dart';
 import 'package:movies_app/core/models/movie_model.dart';
 
-sealed class MovieDetailsStates {}
+abstract class MovieDetailsStates {}
+
+class MovieDetailsInitial extends MovieDetailsStates {}
 
 class MovieDetailsLoading extends MovieDetailsStates {}
 
 class MovieDetailsSuccess extends MovieDetailsStates {
-  final MovieDetailsModel movieDetails;
+  final MovieDetailsModel? movieDetails;
   final List<MovieModel> similarMovies;
   final bool isFavorite;
 
@@ -31,5 +33,6 @@ class MovieDetailsSuccess extends MovieDetailsStates {
 
 class MovieDetailsError extends MovieDetailsStates {
   final String errorMessage;
+
   MovieDetailsError(this.errorMessage);
 }

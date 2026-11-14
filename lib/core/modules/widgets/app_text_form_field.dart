@@ -50,7 +50,7 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
           fillColor: AppColors.textFormFill,
           filled: true,
           hintText: widget.hintText,
-          hintStyle: theme.textTheme.bodyMedium?.copyWith(color: AppColors.textMain),
+          hintStyle: theme.textTheme.bodyMedium?.copyWith(color: AppColors.textSecond),
           enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(16),
               borderSide: BorderSide(
