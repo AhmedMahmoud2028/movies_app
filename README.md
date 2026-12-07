@@ -5,18 +5,58 @@
 
 A brief description of your application and its main purpose.
 
-## 📸 Screenshots
 
 
-![Authentication](image_app/authentication.jpg)
-![Home Screen](image_app/home_screen.jpg)
-![Search Screen](image_app/search_screen.jpg)
-![Discover Screen](image_app/discover_screen.jpg)
-![Profile Screen](image_app/profile_screen.jpg)
-![Movie Details 1](image_app/movie_details1.jpg)
-َ![Movie Details 2](image_app/movie_details2.jpg)
-![Movie Details 3](image_app/movie_details3.jpg)
-![Movie Details 4](image_app/movie_details4.jpg)
+
+<h2 align="center">📸 Screenshots</h2>
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="image_app/authentication.jpg" width="200">
+      <br>Authentication
+    </td>
+    <td align="center">
+      <img src="image_app/home_screen.jpg" width="200">
+      <br>Home Screen
+    </td>
+    <td align="center">
+      <img src="image_app/search_screen.jpg" width="200">
+      <br>Search Screen
+    </td>
+  </tr>
+
+  <tr>
+    <td align="center">
+      <img src="image_app/discover_screen.jpg" width="200">
+      <br>Discover Screen
+    </td>
+    <td align="center">
+      <img src="image_app/profile_screen.jpg" width="200">
+      <br>Profile Screen
+    </td>
+    <td align="center">
+      <img src="image_app/movie_details1.jpg" width="200">
+      <br>Movie Details 1
+    </td>
+  </tr>
+
+  <tr>
+    <td align="center">
+      <img src="image_app/movie_details2.jpg" width="200">
+      <br>Movie Details 2
+    </td>
+    <td align="center">
+      <img src="image_app/movie_details3.jpg" width="200">
+      <br>Movie Details 3
+    </td>
+    <td align="center">
+      <img src="image_app/movie_details4.jpg" width="200">
+      <br>Movie Details 4
+    </td>
+  </tr>
+</table>
+
 
 
 ## ✨ Features
