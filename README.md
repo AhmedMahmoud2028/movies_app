@@ -7,8 +7,8 @@ A brief description of your application and its main purpose.
 
 
 
+## 📸 Screenshots
 
-<h2 align="center">📸 Screenshots</h2>
 
 <table>
   <tr>
