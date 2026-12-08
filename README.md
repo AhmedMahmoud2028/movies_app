@@ -1,57 +1,55 @@
 
 # Movies App
 
-## 📱 About The Project
+##  About The Project
 
-A brief description of your application and its main purpose.
+Movies App is a Flutter application that provides movie browsing, search functionality, and genre-based filtering. Users can also view detailed movie information, including ratings, summaries, cast members, and similar movies.
+
+##  Screenshots
 
 
-
-## 📸 Screenshots
 
 
 <table>
   <tr>
-    <td align="center">
-      <img src="image_app/authentication.jpg" width="200">
+    <td style="text-align: center;">
+      <img src="image_app/authentication.jpg" width="1080" alt="Authentication Screen">
       <br>Authentication
     </td>
-    <td align="center">
-      <img src="image_app/home_screen.jpg" width="200">
+    <td style="text-align: center;">
+      <img src="image_app/home_screen.jpg" width="1080" alt="Home Screen">
       <br>Home Screen
     </td>
-    <td align="center">
-      <img src="image_app/search_screen.jpg" width="200">
+    <td style="text-align: center;">
+      <img src="image_app/search_screen.jpg" width="1080" alt="Search Screen">
       <br>Search Screen
     </td>
   </tr>
-
   <tr>
-    <td align="center">
-      <img src="image_app/discover_screen.jpg" width="200">
+    <td style="text-align: center;">
+      <img src="image_app/discover_screen.jpg" width="1080" alt="Discover Screen">
       <br>Discover Screen
     </td>
-    <td align="center">
-      <img src="image_app/profile_screen.jpg" width="200">
+    <td style="text-align: center;">
+      <img src="image_app/profile_screen.jpg" width="1080" alt="Profile Screen">
       <br>Profile Screen
     </td>
-    <td align="center">
-      <img src="image_app/movie_details1.jpg" width="200">
+    <td style="text-align: center;">
+      <img src="image_app/movie_details1.jpg" width="1080" alt="Movie Details 1">
       <br>Movie Details 1
     </td>
   </tr>
-
   <tr>
-    <td align="center">
-      <img src="image_app/movie_details2.jpg" width="200">
+    <td style="text-align: center;">
+      <img src="image_app/movie_details2.jpg" width="1080" alt="Movie Details 2">
       <br>Movie Details 2
     </td>
-    <td align="center">
-      <img src="image_app/movie_details3.jpg" width="200">
+    <td style="text-align: center;">
+      <img src="image_app/movie_details3.jpg" width="1080" alt="Movie Details 3">
       <br>Movie Details 3
     </td>
-    <td align="center">
-      <img src="image_app/movie_details4.jpg" width="200">
+    <td style="text-align: center;">
+      <img src="image_app/movie_details4.jpg" width="1080" alt="Movie Details 4">
       <br>Movie Details 4
     </td>
   </tr>
@@ -59,45 +57,70 @@ A brief description of your application and its main purpose.
 
 
 
-## ✨ Features
 
-- Feature 1
-- Feature 2
-- Feature 3
-- Feature 4
+##  Features
 
-## 🛠️ Technologies & Tools
+- Authentication: User registration and login.
+
+- Movie Search: Search for movies by name.
+
+- Category Filter: Filter movies by genre.
+
+- Movie Discovery: Explore featured and recommended movies.
+
+- Featured Movies Carousel: Display highlighted movies.
+
+- Movie Details: View detailed movie information.
+
+- Wishlist Management: Add and manage favorite movies.
+
+- Profile Management: View and edit user profile.
+
+- Bottom Navigation: Navigate easily between app tabs.
+
+## ️ Technologies & Tools
 
 - Flutter
 - Dart
-- State Management: [Provider / Bloc / Riverpod]
+- State Management: Flutter BLoC [BLoC / Cubit]
 - Backend: [Firebase / REST API]
-- Local Storage: [Shared Preferences / Hive / SQLite]
 
-## 🏗️ Project Structure
+## ️ Project Structure
 
 ```text
 lib/
 ├── core/
-├── models/
-├── services/
-├── screens/
-├── widgets/
+│   ├── configuration/
+│   │   ├── gen/
+│   │   ├── routes/
+│   │   └── theme/
+│   ├── models/
+│   ├── modules/
+│   │   ├── authentication/
+│   │   ├── data/
+│   │   ├── layout/
+│   │   ├── on_boarding/
+│   │   ├── splash/
+│   │   └── widgets/
+│   ├── network/
+│   ├── service/
+│   └── utils/
+├── firebase_options.dart
 └── main.dart
 ```
 
-## ⚙️ Installation
+##  Installation
 
 1. Clone the repository:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/AhmedMahmoud2028/movies_app
 ```
 
 2. Navigate to the project directory:
 
 ```bash
-cd project_name
+cd movies_app
 ```
 
 3. Install dependencies:
@@ -112,14 +135,16 @@ flutter pub get
 flutter run
 ```
 
-## 🔮 Future Improvements
+##  Future Improvements
 
-- Improvement 1
-- Improvement 2
+- Movie Streaming: Add the ability to watch and stream movies directly within the app.
+- Advanced Search: Allow users to search for movies by actors' names & release year.
+- Watch History: Allow users to view their previously watched movies.
+- Offline Support: Cache movie data for offline access.
 
-## 👨‍💻 Author
+##  Author
 
-Your Name
+Ahmed Mahmoud
 
-- GitHub: YOUR_GITHUB_LINK
-- LinkedIn: YOUR_LINKEDIN_LINK
+- GitHub: https://github.com/AhmedMahmoud2028
+- LinkedIn: https://www.linkedin.com/in/ahmed-mahmoud-564337323/
